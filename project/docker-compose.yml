@@ -1,0 +1,7 @@
+services:
+  dev:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      DBT_PROFILES_DIR: /app
