@@ -1,7 +1,7 @@
-ffern_ae_data_challenge:
+ffern_analytics:
   target: dev
   outputs:
     dev:
       type: duckdb
-      path: ffern.duckdb
-      threads: 1
+      path: ffern.duckdb # DuckDB file in the current directory
+      schema: main

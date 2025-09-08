@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: dim_members
+    description: "A dimension table containing one record per unique member."
+    columns:
+      - name: member_id
+        description: "The unique identifier for a member. This is the primary key."
+        tests:
+          - unique
+          - not_null
+
+      - name: first_region
+        description: "The region associated with the member's very first subscription."
+        tests:
+          - not_null
+
+      - name: first_subscription_at
+        description: "The timestamp of the member's first subscription."
+        tests:
+          - not_null
+
+      - name: latest_subscription_at
+        description: "The timestamp of the member's most recent subscription."
+
+  - name: dim_seasons
+    description: "Dimension table for Ffern's seasonal releases."
+    columns:
+      - name: season_name
+        description: "The unique name of the season (e.g., 'Summer 24'). This is the primary key."
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_subscription_activity
+    description: "A fact table tracking each subscription's status for each season. The grain of the table is one row per subscription per season."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - subscription_id
+            - product_season
+    columns:
+      - name: subscription_id
+        description: "Foreign key to the subscriptions table."
+        tests:
+          - not_null
+
+      - name: product_season
+        description: "Foreign key to the dim_seasons table."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_seasons')
+              field: season_name
+
+      - name: customer_id
+        description: "Foreign key to the dim_members table."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_members')
+              field: member_id
+
+      - name: status_for_season
+        description: "The calculated status of the subscription for a given season."
+        tests:
+          - accepted_values:
+              values: ['paid_kept', 'paid_returned', 'skipped', 'other']

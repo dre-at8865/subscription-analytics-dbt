@@ -1,8 +1,30 @@
-name: ffern_ae_data_challenge
-version: 1.0.0
+name: 'ffern_analytics'
+version: '1.0.0'
 config-version: 2
 
-profile: ffern_ae_data_challenge
+profile: 'ffern_analytics'
 
 model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
 seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  +schema: raw
+
+models:
+  ffern_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
