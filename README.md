@@ -1,4 +1,4 @@
-# Subscription Analytics dbt Project (Portfolio)
+# Subscription Analytics dbt Project
 
 ## Project Overview
 This dbt project models and analyzes membership, subscription, invoice, refund, and season data for a subscription-based business. The goal is to provide clear, business-ready tables that answer key stakeholder questions and support analytics in a data warehouse environment.
@@ -28,7 +28,7 @@ This dbt project models and analyzes membership, subscription, invoice, refund, 
 - The pipeline can be scheduled for regular runs to ensure data freshness.
 
 ## Example Queries
-Example SQL queries for stakeholder questions are provided in the `query_*.sql` files.
+Example SQL queries for stakeholder questions are provided in the `query_*.sql` files in the validation_queries directory.
 
 ## Getting Started
 - Create a dbt profile from the example file:
@@ -37,7 +37,7 @@ Example SQL queries for stakeholder questions are provided in the `query_*.sql` 
 	- `dbt deps`; `dbt seed`; `dbt run`; `dbt test`
 
 ## Running with Docker
-To build the DuckDB database and run all dbt models and tests using Docker Compose:
+To build the DuckDB database and run all dbt models and tests using Docker Compose you need to cd into project and then run:
 
 ```powershell
 docker compose build
