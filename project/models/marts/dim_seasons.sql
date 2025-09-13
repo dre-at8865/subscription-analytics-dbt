@@ -1,3 +1,5 @@
+{{ config(materialized='table') }}
+
 select
     product_season as season_name,
     release_date,

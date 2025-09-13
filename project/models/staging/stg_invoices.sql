@@ -1,10 +1,12 @@
+{{ config(materialized='view') }}
+
 select
-    INVOICE_ID,
-    SUBSCRIPTION_ID,
-    INVOICE_LINE_ID,
-    INVOICE_LINE_TYPE,
-    to_timestamp(CREATED_AT) as CREATED_AT,
-    to_timestamp(PAID_AT) as PAID_AT,
-    INVOICE_STATUS,
-    RECURRING
+    invoice_id,
+    subscription_id,
+    invoice_line_id,
+    invoice_line_type,
+    to_timestamp(created_at) as created_at,
+    to_timestamp(paid_at) as paid_at,
+    invoice_status,
+    recurring
 from {{ source('raw', 'invoices') }}
