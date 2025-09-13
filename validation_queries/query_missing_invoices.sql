@@ -5,7 +5,7 @@ SELECT
     ss.region,
     ss.season_release_date,
     fsa.had_invoice_for_season
-FROM ffern.int_subscription_seasons ss
+FROM main_intermediate.int_subscription_seasons ss
 LEFT JOIN main_marts.fact_subscription_activity fsa
     ON ss.subscription_id = fsa.subscription_id
     AND ss.product_season = fsa.product_season

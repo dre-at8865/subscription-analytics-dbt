@@ -24,7 +24,7 @@ models:
         description: "The timestamp of the member's most recent subscription."
 
   - name: dim_seasons
-    description: "Dimension table for Ffern's seasonal releases."
+    description: "Dimension table for the business's seasonal releases."
     columns:
       - name: season_name
         description: "The unique name of the season (e.g., 'Summer 24'). This is the primary key."

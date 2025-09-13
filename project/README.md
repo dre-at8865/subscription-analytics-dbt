@@ -1,7 +1,7 @@
-# Ffern Analytics Engineering Data Challenge
+# Subscription Analytics dbt Project (Portfolio)
 
 ## Project Overview
-This dbt project is designed to model and analyse Ffern's membership, subscription, invoice, refund, and season data. The goal is to provide clear, business-ready tables that answer key stakeholder questions and support analytics in a data warehouse environment.
+This dbt project models and analyzes membership, subscription, invoice, refund, and season data for a subscription-based business. The goal is to provide clear, business-ready tables that answer key stakeholder questions and support analytics in a data warehouse environment.
 
 ## Structure & Approach
 - **Staging models (`stg_`)**: Clean and standardise raw CSV data.
@@ -29,4 +29,25 @@ This dbt project is designed to model and analyse Ffern's membership, subscripti
 
 ## Example Queries
 Example SQL queries for stakeholder questions are provided in the `query_*.sql` files.
+
+## Getting Started
+- Create a dbt profile from the example file:
+	- Copy `profiles.example.yml` to `profiles.yml` and adjust paths as needed.
+- Install dependencies and run:
+	- `dbt deps`; `dbt seed`; `dbt run`; `dbt test`
+
+## Running with Docker
+To build the DuckDB database and run all dbt models and tests using Docker Compose:
+
+```powershell
+docker compose build
+docker compose run --rm dev dbt build
+```
+
+This will:
+- Build the Docker image for dbt/DuckDB.
+- Run all dbt models, seeds, and tests inside the container.
+
+You can also run other dbt commands (e.g., `dbt test`, `dbt run`, etc.) by replacing `dbt build` in the command above.
+
 

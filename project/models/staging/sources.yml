@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: raw
     description: "Source data loaded from CSV files via dbt seed."
-    schema: main
+    schema: main_raw
     tables:
       - name: invoices
       - name: subscriptions

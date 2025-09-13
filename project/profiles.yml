@@ -1,7 +1,7 @@
-ffern_analytics:
+subscription_analytics:
   target: dev
   outputs:
     dev:
       type: duckdb
-      path: ffern.duckdb # DuckDB file in the current directory
+      path: analytics.duckdb # DuckDB file in the current directory
       schema: main
